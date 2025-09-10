@@ -1,0 +1,15 @@
+rag:
+    vector_store: chromadb
+    embedding_model: text-embedding-3-small
+    chunk_size: 1000
+    chunk_overlap: 200
+    collection_name: curriculum
+
+  adaptive_rag:
+    difficulty_levels: 5
+    adjustment_threshold: 0.7
+
+  self_reflective:
+    error_analysis: true
+    pattern_detection: true
+    feedback_loops: 3

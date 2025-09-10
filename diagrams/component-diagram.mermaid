@@ -1,0 +1,120 @@
+classDiagram
+    class RAGOrchestrator {
+        -config: RAGConfig
+        -vectorStore: VectorStore
+        -llmClient: LLMClient
+        +processQuery(query: string): Response
+        +ingestDocument(doc: Document): void
+    }
+    
+    class AdaptiveRAG {
+        -difficultyLevels: int
+        -adjustmentThreshold: float
+        -userProfile: UserProfile
+        +assessDifficulty(query: Query): int
+        +adjustLevel(performance: float): void
+        +getAdaptedContent(level: int): Content
+    }
+    
+    class SelfReflectiveRAG {
+        -errorAnalyzer: ErrorAnalyzer
+        -patternDetector: PatternDetector
+        -feedbackLoops: int
+        +analyzeErrors(response: Response): ErrorReport
+        +detectPatterns(history: List): Patterns
+        +iterateFeedback(context: Context): Response
+    }
+    
+    class PDFParser {
+        -markerDetector: MarkerDetector
+        -accuracy: float
+        +parsePDF(file: File): Document
+        +extractText(page: Page): string
+        +detectMarkers(content: string): Markers
+    }
+    
+    class TextChunker {
+        -chunkSize: int
+        -chunkOverlap: int
+        +chunkText(text: string): List~Chunk~
+        +calculateOverlap(chunk1: Chunk, chunk2: Chunk): int
+    }
+    
+    class EmbeddingService {
+        -model: string
+        -dimension: int
+        +generateEmbedding(text: string): Vector
+        +batchEmbed(texts: List): List~Vector~
+    }
+    
+    class VectorStore {
+        <<interface>>
+        +store(vector: Vector, metadata: Metadata): void
+        +search(query: Vector, k: int): List~Result~
+        +delete(id: string): void
+    }
+    
+    class ChromaDBStore {
+        -collectionName: string
+        -client: ChromaClient
+        +store(vector: Vector, metadata: Metadata): void
+        +search(query: Vector, k: int): List~Result~
+        +createCollection(name: string): Collection
+    }
+    
+    class RerankingService {
+        -algorithm: RerankAlgorithm
+        -threshold: float
+        +rerank(results: List, query: Query): List~Result~
+        +scoreRelevance(result: Result, query: Query): float
+    }
+    
+    class LLMClient {
+        <<interface>>
+        +generate(prompt: string, context: Context): string
+        +stream(prompt: string, callback: Function): void
+    }
+    
+    class OpenAIClient {
+        -apiKey: string
+        -model: string
+        +generate(prompt: string, context: Context): string
+        +stream(prompt: string, callback: Function): void
+        +applyGuardrails(response: string): string
+    }
+    
+    class CacheService {
+        -redis: RedisClient
+        -ttl: int
+        +get(key: string): any
+        +set(key: string, value: any): void
+        +invalidate(pattern: string): void
+    }
+    
+    class AnalyticsService {
+        -metricsCollector: MetricsCollector
+        -database: PostgreSQL
+        +trackQuery(query: Query): void
+        +trackPerformance(metrics: Metrics): void
+        +generateReport(): Report
+    }
+    
+    RAGOrchestrator --> AdaptiveRAG
+    RAGOrchestrator --> SelfReflectiveRAG
+    RAGOrchestrator --> PDFParser
+    RAGOrchestrator --> VectorStore
+    RAGOrchestrator --> LLMClient
+    RAGOrchestrator --> CacheService
+    
+    AdaptiveRAG --> AnalyticsService
+    SelfReflectiveRAG --> AnalyticsService
+    
+    PDFParser --> TextChunker
+    TextChunker --> EmbeddingService
+    EmbeddingService --> VectorStore
+    
+    VectorStore <|.. ChromaDBStore
+    LLMClient <|.. OpenAIClient
+    
+    RAGOrchestrator --> RerankingService
+    RerankingService --> VectorStore

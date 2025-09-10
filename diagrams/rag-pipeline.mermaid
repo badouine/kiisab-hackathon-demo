@@ -1,0 +1,80 @@
+flowchart LR
+    subgraph "Document Ingestion"
+        PDF[PDF Documents]
+        Parser[Custom PDF Parser]
+        Marker[Marker Detection]
+    end
+    
+    subgraph "Text Processing"
+        Clean[Text Cleaning]
+        Chunk[Intelligent Chunking<br/>1000 tokens]
+        Overlap[200 Token Overlap]
+    end
+    
+    subgraph "Vectorization"
+        Embed[OpenAI Embeddings<br/>text-embedding-3-small]
+        Index[Vector Indexing]
+    end
+    
+    subgraph "Storage"
+        Chroma[(ChromaDB<br/>Collection: curriculum)]
+        Meta[(Metadata Store)]
+    end
+    
+    subgraph "Query Processing"
+        Query[User Query]
+        QEmbed[Query Embedding]
+        Search[Semantic Search]
+        Rerank[Reranking Algorithm]
+    end
+    
+    subgraph "Adaptive RAG"
+        Difficulty[Difficulty Assessment]
+        Level[Level Selection<br/>1-5]
+        Threshold[Threshold Check<br/>0.7]
+    end
+    
+    subgraph "Self-Reflective RAG"
+        Error[Error Analysis]
+        Pattern[Pattern Detection]
+        Feedback[Feedback Loop<br/>3 iterations]
+    end
+    
+    subgraph "Generation"
+        Context[Context Assembly]
+        LLM[LLM Generation]
+        Guard[Guardrails]
+        Response[Final Response]
+    end
+    
+    PDF --> Parser
+    Parser --> Marker
+    Marker --> Clean
+    Clean --> Chunk
+    Chunk --> Overlap
+    Overlap --> Embed
+    Embed --> Index
+    Index --> Chroma
+    Index --> Meta
+    
+    Query --> QEmbed
+    QEmbed --> Search
+    Search --> Chroma
+    Search --> Rerank
+    
+    Rerank --> Difficulty
+    Difficulty --> Level
+    Level --> Threshold
+    
+    Threshold --> Context
+    Context --> LLM
+    LLM --> Error
+    Error --> Pattern
+    Pattern --> Feedback
+    Feedback --> Guard
+    Guard --> Response
+    
+    style PDF fill:#e8f5e9
+    style Chroma fill:#f3e5f5
+    style Response fill:#fff3e0
+    style LLM fill:#e1f5fe

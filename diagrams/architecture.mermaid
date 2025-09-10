@@ -1,0 +1,67 @@
+graph TB
+    subgraph "Frontend Layer"
+        UI[Web Interface]
+        Mobile[Mobile App]
+    end
+    
+    subgraph "API Gateway"
+        Gateway[API Gateway/Load Balancer]
+        Auth[Authentication Service]
+    end
+    
+    subgraph "Application Services"
+        RAG[RAG Service]
+        Adaptive[Adaptive Learning Engine]
+        Reflect[Self-Reflective Module]
+        Analytics[Analytics Service]
+    end
+    
+    subgraph "Processing Layer"
+        Parser[PDF Parser Service]
+        Chunker[Text Chunking Service]
+        Embedder[Embedding Service]
+        Reranker[Reranking Service]
+    end
+    
+    subgraph "Storage Layer"
+        ChromaDB[(ChromaDB Vector Store)]
+        PostgreSQL[(PostgreSQL Metadata)]
+        Redis[(Redis Cache)]
+        S3[S3/MinIO Object Storage]
+    end
+    
+    subgraph "External Services"
+        OpenAI[OpenAI API]
+        SMS[SMS Gateway]
+    end
+    
+    UI --> Gateway
+    Mobile --> Gateway
+    Gateway --> Auth
+    Auth --> RAG
+    
+    RAG --> Adaptive
+    RAG --> Reflect
+    RAG --> Analytics
+    
+    RAG --> Parser
+    Parser --> Chunker
+    Chunker --> Embedder
+    Embedder --> ChromaDB
+    
+    RAG --> Reranker
+    Reranker --> ChromaDB
+    
+    RAG --> PostgreSQL
+    RAG --> Redis
+    Parser --> S3
+    
+    Embedder --> OpenAI
+    RAG --> OpenAI
+    Analytics --> SMS
+    
+    style UI fill:#e1f5fe
+    style Mobile fill:#e1f5fe
+    style RAG fill:#fff3e0
+    style ChromaDB fill:#f3e5f5
+    style OpenAI fill:#e8f5e9
